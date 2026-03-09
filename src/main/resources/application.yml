@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: answeringsystem
+  datasource:
+    url: jdbc:mysql://localhost:3306/answer_system?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Shanghai
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  web:
+    resources:
+      static-locations: classpath:/static/, file:./uploads/
+
+server:
+  port: 8080
+
+app:
+  test:
+    random-size: 20
+    timed-size: 20
+    timed-seconds: 900
+    personalized-size: 20
+  risk:
+    keywords:
+      - 刷单
+      - 中奖
+      - 校园贷
+      - 转账
+      - 退款
+      - 验证码
+      - 冒充公检法
+      - 垫付
+      - 兼职返利
+      - 刷流水
+  register:
+    captcha: 1234

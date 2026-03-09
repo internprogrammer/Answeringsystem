@@ -1,0 +1,85 @@
+package com.answersystem.answeringsystem.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+/**
+ * 知识文章请求。
+ */
+public class ArticleRequest {
+	@NotNull(message = "管理员不能为空")
+	private Long adminId;
+
+	@NotBlank(message = "标题不能为空")
+	private String title;
+
+	@NotBlank(message = "分类不能为空")
+	private String category;
+
+	@NotBlank(message = "内容不能为空")
+	private String content;
+
+	@Size(max = 255, message = "图片地址过长")
+	private String imageUrl;
+
+	private String tags;
+
+	private boolean published = true;
+
+	public Long getAdminId() {
+		return adminId;
+	}
+
+	public void setAdminId(Long adminId) {
+		this.adminId = adminId;
+	}
+
+	public String getTitle() {
+		return title;
+	}
+
+	public void setTitle(String title) {
+		this.title = title;
+	}
+
+	public String getCategory() {
+		return category;
+	}
+
+	public void setCategory(String category) {
+		this.category = category;
+	}
+
+	public String getContent() {
+		return content;
+	}
+
+	public void setContent(String content) {
+		this.content = content;
+	}
+
+	public String getImageUrl() {
+		return imageUrl;
+	}
+
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
+	}
+
+	public String getTags() {
+		return tags;
+	}
+
+	public void setTags(String tags) {
+		this.tags = tags;
+	}
+
+	public boolean isPublished() {
+		return published;
+	}
+
+	public void setPublished(boolean published) {
+		this.published = published;
+	}
+}
